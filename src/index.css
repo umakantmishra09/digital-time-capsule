@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core keepsake anchors */
+  --color-midnight: #121A30;
+  --color-deep-navy: #1B2540;
+  --color-navy-soft: #253152;
+  --color-ivory: #FFF9F0;
+  --color-cream: #F6ECDC;
+  --color-parchment: #E8D9C0;
+  --color-gold: #E4B254;
+  --color-gold-soft: #F6D88E;
+  --color-gold-deep: #B5822D;
+  --color-warm-brown: #7D6249;
+  --color-ink: #2A211B;
+  --color-ink-muted: #5F4E40;
+
+  /* Heartwarming playful scrapbook accents */
+  --color-coral: #E07A5F;
+  --color-coral-soft: #FDEEE7;
+  --color-marigold: #F2CC8F;
+  --color-sage: #5E937B;
+  --color-sage-soft: #EAF5EF;
+  --color-sky: #5C82A6;
+  --color-sky-soft: #EBF3FA;
+  --color-blush: #D98A92;
+  --color-blush-soft: #FCEEF1;
+  --color-plum: #7D4E7B;
+  --color-plum-soft: #F4ECF5;
+
+  --font-display: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --shadow-letter: 0 18px 48px -20px rgba(42, 33, 27, 0.2), 0 6px 16px -6px rgba(224, 122, 95, 0.08);
+  --shadow-sticker: 0 8px 18px -6px rgba(42, 33, 27, 0.22), 0 2px 4px rgba(42, 33, 27, 0.12);
+  --shadow-gold: 0 0 64px rgba(242, 204, 143, 0.28);
+  --shadow-capsule: 0 32px 90px -20px rgba(0, 0, 0, 0.65), 0 0 90px rgba(242, 204, 143, 0.2);
+}
+
+:root {
+  color-scheme: dark;
+  --midnight: #121A30;
+  --deep-navy: #1B2540;
+  --ivory: #FFF9F0;
+  --cream: #F6ECDC;
+  --gold: #E4B254;
+  --coral: #E07A5F;
+  --warm-brown: #7D6249;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--midnight);
+    color: var(--ivory);
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-display);
+  }
+
+  button, [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Warm joyful dot-grid scrapbook paper */
+.surface-paper {
+  background-color: #FFF7EC;
+  background-image:
+    radial-gradient(rgba(224, 122, 95, 0.13) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 8%, rgba(242, 204, 143, 0.34) 0%, transparent 45%),
+    radial-gradient(ellipse at 88% 12%, rgba(232, 165, 152, 0.26) 0%, transparent 42%),
+    radial-gradient(ellipse at 78% 92%, rgba(107, 158, 135, 0.18) 0%, transparent 45%),
+    linear-gradient(180deg, #FFF9F0 0%, #F9EFE0 100%);
+  background-size: 26px 26px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  color: #2A211B;
+}
+
+.surface-letter {
+  background-color: #FFFCF6;
+  background-image:
+    linear-gradient(180deg, rgba(242, 204, 143, 0.12) 0%, rgba(255, 252, 246, 0.98) 18%, #FFFCF6 100%);
+  box-shadow: var(--shadow-letter);
+}
+
+/* Cozy twilight midnight with warm lantern & blush sky accents */
+.surface-midnight {
+  background-color: #121A30;
+  background-image:
+    radial-gradient(ellipse at 52% 4%, rgba(242, 204, 143, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 12% 38%, rgba(224, 122, 95, 0.13) 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 72%, rgba(125, 78, 123, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, #11182C 0%, #19223B 55%, #121A30 100%);
+  color: #FFF9F0;
+}
+
+/* Sticker card tactile hover */
+.sticker-shadow {
+  box-shadow: var(--shadow-sticker);
+}
+
+.polaroid-frame {
+  background: #FFFCF6;
+  padding: 12px 12px 34px 12px;
+  box-shadow: 0 22px 48px -18px rgba(18, 26, 48, 0.45), 0 4px 10px rgba(18, 26, 48, 0.12);
+}
+
+/* Washi tape subtle edge */
+.washi-tape {
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 5px rgba(42, 33, 27, 0.12);
+  clip-path: polygon(2% 0%, 98% 2%, 100% 35%, 97% 68%, 100% 98%, 3% 96%, 0% 62%, 3% 28%);
+}
+
+/* Animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(var(--float-rot, 0deg)); }
+  50% { transform: translateY(-9px) rotate(calc(var(--float-rot, 0deg) + 2.5deg)); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.2); }
+}
+
+@keyframes pulseAura {
+  0%, 100% { opacity: 0.48; transform: scale(0.95); }
+  50% { opacity: 0.9; transform: scale(1.06); }
+}
+
+@keyframes shimmerGold {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes wiggleSoft {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-wiggle-soft {
+  animation: wiggleSoft 4.2s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle var(--twinkle-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+}
+
+.animate-pulse-aura {
+  animation: pulseAura 5.2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 42s linear infinite;
+}
+
+.text-gold-shimmer {
+  background: linear-gradient(90deg, #F2CC8F 0%, #FFE7BA 32%, #F0987C 62%, #F2CC8F 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerGold 7.5s linear infinite;
+}
+
+/* Delicate film grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(18, 26, 48, 0.06);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 122, 95, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 122, 95, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-wiggle-soft,
+  .animate-twinkle,
+  .animate-pulse-aura,
+  .animate-spin-slow,
+  .text-gold-shimmer {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
